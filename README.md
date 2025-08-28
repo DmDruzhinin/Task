@@ -127,3 +127,4 @@ minikube stop
 # Удаление Minikube кластера
 minikube delete
 ```
+# Task1
