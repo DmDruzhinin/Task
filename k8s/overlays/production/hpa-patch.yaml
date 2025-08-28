@@ -1,0 +1,9 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: webapp-hpa
+spec:
+  minReplicas: 3
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 600

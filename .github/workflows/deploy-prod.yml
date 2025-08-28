@@ -1,0 +1,17 @@
+name: Deploy to Production
+on:
+  push:
+    branches: [ main ]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Deploy to Kubernetes
+      uses: Azure/k8s-deploy@v4
+      with:
+        action: deploy
+        manifests: |
+          k8s/overlays/production/*
+        images: |
+          your-registry/webapp:${{ github.sha }}
